@@ -1,35 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Launcher icon foreground — stylised downward arrow with "sniper" crosshair circle -->
+<!-- Launcher icon foreground: downward arrow + crosshair circle -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Outer circle / crosshair ring -->
+    <!-- Crosshair ring -->
     <path
         android:strokeColor="#00BFA5"
         android:strokeWidth="3"
         android:fillColor="#00000000"
-        android:pathData="M54,22 A32,32 0 1,1 53.999,22 Z"/>
+        android:pathData="M54,22 A32,32 0 0 1 86,54 A32,32 0 0 1 54,86 A32,32 0 0 1 22,54 A32,32 0 0 1 54,22 Z"/>
 
-    <!-- Crosshair ticks (top, bottom, left, right) -->
+    <!-- Crosshair ticks -->
     <path
         android:strokeColor="#00BFA5"
         android:strokeWidth="2.5"
         android:fillColor="#00000000"
         android:pathData="M54,14 L54,20 M54,88 L54,94 M14,54 L20,54 M88,54 L94,54"/>
 
-    <!-- Download arrow shaft -->
+    <!-- Download arrow (shaft + chevron head) -->
     <path
         android:fillColor="#FFFFFF"
         android:pathData="M50,34 L50,56 L44,50 L40,54 L54,68 L68,54 L64,50 L58,56 L58,34 Z"/>
 
-    <!-- Download arrow base bar -->
-    <rect
+    <!-- Download bar (rect replaced with path: left=38 top=70 right=70 bottom=76) -->
+    <path
         android:fillColor="#FFFFFF"
-        android:left="38"
-        android:top="70"
-        android:right="70"
-        android:bottom="76"/>
+        android:pathData="M38,70 L70,70 L70,76 L38,76 Z"/>
 </vector>
