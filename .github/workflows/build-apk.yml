@@ -5,7 +5,7 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
-  workflow_dispatch:          # allows manual trigger from GitHub Actions tab
+  workflow_dispatch:
 
 jobs:
   build:
@@ -24,15 +24,16 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-          cache: gradle
 
-      # ── 3. Android SDK ───────────────────────────────────────────────────
+      # ── 3. Setup Gradle 8.7 (no local wrapper needed) ───────────────────
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+
+      # ── 4. Android SDK via sdkmanager ────────────────────────────────────
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-
-      # ── 4. Grant Gradle execute permission ───────────────────────────────
-      - name: Make gradlew executable
-        run: chmod +x gradlew
 
       # ── 5. Cache Gradle dependencies ─────────────────────────────────────
       - name: Cache Gradle packages
@@ -41,32 +42,32 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          key: ${{ runner.os }}-gradle-8.7-${{ hashFiles('**/*.gradle*') }}
           restore-keys: |
             ${{ runner.os }}-gradle-
 
-      # ── 6. Build Debug APK (always succeeds — no signing needed) ─────────
+      # ── 6. Build Debug APK ───────────────────────────────────────────────
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: gradle assembleDebug --stacktrace
         env:
           ANDROID_HOME: ${{ env.ANDROID_HOME }}
 
       # ── 7. Build Release APK (unsigned) ──────────────────────────────────
       - name: Build Release APK (unsigned)
-        run: ./gradlew assembleRelease --stacktrace
+        run: gradle assembleRelease --stacktrace
         env:
           ANDROID_HOME: ${{ env.ANDROID_HOME }}
 
-      # ── 8. Rename outputs with version info ──────────────────────────────
+      # ── 8. Rename with timestamp ──────────────────────────────────────────
       - name: Rename APKs
         run: |
           BUILD_DATE=$(date +'%Y%m%d-%H%M')
           mv app/build/outputs/apk/debug/app-debug.apk \
-             app/build/outputs/apk/debug/VideoSniper-debug-${BUILD_DATE}.apk || true
+             "app/build/outputs/apk/debug/VideoSniper-debug-${BUILD_DATE}.apk" 2>/dev/null || true
           mv app/build/outputs/apk/release/app-release-unsigned.apk \
-             app/build/outputs/apk/release/VideoSniper-release-unsigned-${BUILD_DATE}.apk || true
+             "app/build/outputs/apk/release/VideoSniper-release-unsigned-${BUILD_DATE}.apk" 2>/dev/null || true
 
-      # ── 9. Upload Debug APK artifact ─────────────────────────────────────
+      # ── 9. Upload Debug APK ───────────────────────────────────────────────
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
@@ -74,7 +75,7 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 30
 
-      # ── 10. Upload Release APK artifact ──────────────────────────────────
+      # ── 10. Upload Release APK ────────────────────────────────────────────
       - name: Upload Release APK (unsigned)
         uses: actions/upload-artifact@v4
         with:
@@ -82,14 +83,14 @@ jobs:
           path: app/build/outputs/apk/release/*.apk
           retention-days: 30
 
-      # ── 11. Print summary ─────────────────────────────────────────────────
+      # ── 11. Summary ───────────────────────────────────────────────────────
       - name: Build summary
         run: |
           echo "## ✅ Build Complete" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "| APK | Path |" >> $GITHUB_STEP_SUMMARY
+          echo "| APK | Size |" >> $GITHUB_STEP_SUMMARY
           echo "|---|---|" >> $GITHUB_STEP_SUMMARY
-          find app/build/outputs/apk -name "*.apk" | while read f; do
+          find app/build/outputs/apk -name "*.apk" 2>/dev/null | while read f; do
             size=$(du -sh "$f" | cut -f1)
-            echo "| $(basename $f) | $f ($size) |" >> $GITHUB_STEP_SUMMARY
+            echo "| \`$(basename $f)\` | $size |" >> $GITHUB_STEP_SUMMARY
           done
