@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Backup rules — exclude SharedPreferences containing the download log
+    from cloud backup (it contains file-system URIs not valid on other devices).
+    The service-enabled flag is intentionally NOT excluded so the toggle state
+    is preserved across device transfers.
+-->
+<full-backup-content>
+    <exclude domain="sharedpref" path="video_sniper_prefs.xml" />
+</full-backup-content>

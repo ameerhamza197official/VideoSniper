@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ── Brand palette ── -->
+    <color name="primary">#1565C0</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#D6E4FF</color>
+    <color name="on_primary_container">#001A41</color>
+
+    <color name="secondary">#545F71</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="secondary_container">#D8E3F8</color>
+    <color name="on_secondary_container">#111C2B</color>
+
+    <color name="tertiary">#6E5676</color>
+    <color name="on_tertiary">#FFFFFF</color>
+
+    <color name="surface">#F8F9FF</color>
+    <color name="on_surface">#181C22</color>
+    <color name="surface_variant">#DFE2EC</color>
+    <color name="on_surface_variant">#43474F</color>
+
+    <color name="outline">#73777F</color>
+    <color name="background">#F8F9FF</color>
+    <color name="on_background">#181C22</color>
+
+    <!-- ── Semantic ── -->
+    <color name="error">#B3261E</color>
+    <color name="status_active">#2E7D32</color>  <!-- green -->
+    <color name="status_idle">#757575</color>     <!-- grey -->
+
+    <!-- ── Night overrides (referenced in themes-night.xml) ── -->
+    <color name="primary_night">#ADC6FF</color>
+    <color name="on_primary_night">#002E6E</color>
+    <color name="surface_night">#111418</color>
+    <color name="on_surface_night">#E1E2E9</color>
+    <color name="background_night">#111418</color>
+    <color name="on_background_night">#E1E2E9</color>
+</resources>

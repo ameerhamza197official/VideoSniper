@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VideoSniper</string>
+    <string name="service_label">VideoSniper — Video Detector</string>
+
+    <!-- Status chip -->
+    <string name="status_active">● Active</string>
+    <string name="status_idle">○ Idle</string>
+    <string name="label_status">Sniffing Engine</string>
+
+    <!-- Permission cards -->
+    <string name="perm_overlay_title">Draw Over Apps</string>
+    <string name="perm_overlay_desc">Required to show the floating download button</string>
+    <string name="perm_a11y_title">Accessibility Service</string>
+    <string name="perm_a11y_desc">Required to detect active video playback</string>
+
+    <!-- Master toggle -->
+    <string name="toggle_service_title">Enable Sniffing Engine</string>
+    <string name="toggle_service_desc">Monitors YouTube, Instagram, TikTok, Amazon, Chrome, Facebook, WhatsApp</string>
+
+    <!-- Download directory -->
+    <string name="dir_picker_title">Download Folder</string>
+    <string name="dir_not_set">Not set — tap to choose</string>
+    <string name="dir_saved">Download folder saved</string>
+    <string name="action_choose_dir">Choose Folder</string>
+
+    <!-- WhatsApp Status directory -->
+    <string name="wa_dir_picker_title">WhatsApp Status Folder (optional)</string>
+    <string name="wa_dir_picker_desc">Only needed on Android 11+ if auto-detection fails</string>
+    <string name="wa_dir_not_set">Auto-detect (tap to override)</string>
+    <string name="wa_dir_saved">WhatsApp status folder saved</string>
+    <string name="action_choose_wa_dir">Set WhatsApp Folder</string>
+    <string name="dialog_wa_dir_title">WhatsApp Status Folder</string>
+    <string name="dialog_wa_dir_msg">Navigate to: Internal Storage → Android → media → com.whatsapp → WhatsApp → Media → .Statuses\n\nThis is only needed if VideoSniper can\'t auto-detect statuses on your device.</string>
+    <string name="action_open_picker">Open Folder Picker</string>
+
+    <!-- Download log -->
+    <string name="log_title">Recent Downloads</string>
+    <string name="action_clear">Clear</string>
+
+    <!-- FAB badges — video download -->
+    <string name="badge_tap_download">Tap to save</string>
+    <string name="badge_downloading">Downloading…</string>
+    <string name="badge_done">Saved ✓</string>
+    <string name="badge_failed">Failed ✗</string>
+
+    <!-- FAB badges — WhatsApp status -->
+    <string name="badge_save_status">Save Status</string>
+    <string name="badge_saving_status">Saving…</string>
+    <string name="badge_status_done">Status Saved ✓</string>
+
+    <!-- Errors -->
+    <string name="no_url_detected">No video URL detected yet</string>
+    <string name="no_dir_set">Please choose a download folder first</string>
+
+    <!-- Actions -->
+    <string name="action_grant">Grant Permission</string>
+    <string name="action_open_settings">Open Settings</string>
+    <string name="action_cancel">Cancel</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_overlay_title">Overlay Permission Required</string>
+    <string name="dialog_overlay_msg">VideoSniper needs permission to display a floating button over other apps. You\'ll be taken to Settings to grant this.</string>
+    <string name="dialog_a11y_title">Accessibility Service Required</string>
+    <string name="dialog_a11y_msg">VideoSniper uses Android\'s Accessibility Service to detect video playback. Enable \'VideoSniper — Video Detector\' in the list.</string>
+
+    <!-- Accessibility service description shown in system settings -->
+    <string name="accessibility_service_description">Detects active video playback in YouTube, Instagram, TikTok, Amazon, Chrome, Facebook, and WhatsApp to show a floating download/save button. Monitors: window events and node content only. No personal data collected or transmitted.</string>
+</resources>
